@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "LuxHair Szalon",
+  "image": "img/Background/hero.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kossuth tér 5.",
+    "addressLocality": "Kecskemét",
+    "postalCode": "6000",
+    "addressCountry": "HU"
+  },
+  "telephone": "+36 30 123 4567",
+  "email": "info@luxhair.hu",
+  "priceRange": "$$",
+  "url": "https://luxhair.hu",
+  "description": "Prémium fodrászszalon Kecskeméten online időpontfoglalással.",
+  "openingHours": [
+    "Mo-Fr 09:00-18:00",
+    "Sa 09:00-14:00"
+  ]
+}
+</script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxHair Szalon Kecskemét | Fodrászat, hajvágás, festés, balayage</title>
+
+    <meta name="description"
+        content="LuxHair Szalon Kecskeméten: prémium fodrászat, női és férfi hajvágás, hajfestés, balayage, szakáll igazítás és online időpontfoglalás.">
+
+    <meta name="keywords"
+        content="fodrászat Kecskemét, fodrász Kecskemét, hajvágás Kecskemét, hajfestés Kecskemét, balayage Kecskemét, férfi hajvágás, női hajvágás, LuxHair">
+
+    <meta name="author" content="Bajic Márió">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="hu">
+    <meta name="theme-color" content="#0f172a">
+    <!--Facebook Meta-->
+    <meta property="og:title" content="LuxHair Szalon Kecskemét">
+    <meta property="og:description" content="Prémium fodrászszalon Kecskeméten online időpontfoglalással.">
+    <meta property="og:image" content="img/Background/hero.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="hu_HU">
+    <meta property="og:site_name" content="LuxHair Szalon">
+    <!--Linkek-->
+    <link rel="icon" type="image/x-icon" href="img/Favicon/icons8-hairdresser-ios-17-filled-32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2/dist/css/lightbox.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style/home.css?v=3">
+
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <div class="nav">
+        <div class="nav-inner">
+            <a href="index.html">
+                <div class="logo">LuxHair</div>
+            </a>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menü megnyitása">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#stylists">Fodrászok</a>
+                <a href="#stylists">Foglalás</a>
+                <a href="#pricing">Árlista</a>
+                <a href="#reviews">Vélemények</a>
+                <a href="login.html" class="cta">Admin</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="wrap">
+            <h1>LuxHair Szalon</h1>
+            <p>Prémium élmény, professzionális stílus</p>
+            <a href="#stylists" class="btn">Foglalj most</a>
+        </div>
+    </section>
+
+    <!-- STYLISTS -->
+    <section id="stylists" class="section fade">
+        <h2>Fodrászaink</h2>
+        <div id="stylistContainer" class="grid stylists"></div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="section fade">
+        <h2>Időpontfoglalás</h2>
+        <div id="bookingStepContainer" class="booking"></div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section fade" id="pricing">
+        <h2>Árlista</h2>
+        <div id="pricingContainer" class="grid pricing"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section fade" id="gallery">
+        <h2>Galéria</h2>
+
+        <div class="grid gallery">
+            <a href="img/Gallery/gallery_1.webp" data-lightbox="hair-gallery" data-title="Férfi hajvágás">
+                <img src="img/Gallery/gallery_1.webp" alt="Férfi hajvágás">
+            </a>
+
+            <a href="img/Gallery/gallery_2.webp" data-lightbox="hair-gallery" data-title="Női hajvágás">
+                <img src="img/Gallery/gallery_2.webp" alt="Női hajvágás">
+            </a>
+            <a href="img/Gallery/gallery_3.webp" data-lightbox="hair-gallery" data-title="Mosás">
+                <img src="img/Gallery/gallery_3.webp" alt="Mosás">
+            </a>
+            <a href="img/Gallery/gallery_4.webp" data-lightbox="hair-gallery"
+                data-title="Férfi hajvágás fade technikával">
+                <img src="img/Gallery/gallery_4.webp" alt="Férfi hajvágás fade technikával">
+            </a>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="reviews" class="section fade reviews-section">
+        <div class="section-intro">
+            <span class="eyebrow">Vendégeink mondták</span>
+            <h2>Miért szeretnek visszajárni hozzánk?</h2>
+            <p>Valódi vendégélmény, figyelmes kiszolgálás és prémium hajápolás minden alkalommal.</p>
+        </div>
+
+        <div class="grid testimonials">
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <p>"A legjobb szalon a városban! Anna pontosan értette, milyen színt szeretnék."</p>
+                <div class="review-user">
+                    <span>N</span>
+                    <div>
+                        <strong>Nóra</strong>
+                        <small>Balayage kezelés</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review featured-review">
+                <div class="stars">★★★★★</div>
+                <p>"Mindig felülmúlják az elképzeléseimet. Profi hangulat, tiszta szalon, kedves csapat."</p>
+                <div class="review-user">
+                    <span>R</span>
+                    <div>
+                        <strong>Réka</strong>
+                        <small>Női hajvágás</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <p>"Dániel nagyon precíz, a hajvágás és a szakáll igazítás is tökéletes lett."</p>
+                <div class="review-user">
+                    <span>M</span>
+                    <div>
+                        <strong>Márk</strong>
+                        <small>Férfi styling</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div>
+                <span class="eyebrow">LuxHair Szalon</span>
+                <h2>Készen állsz az új frizurádra?</h2>
+                <p>Foglalj időpontot online, és válaszd ki a hozzád legjobban illő fodrászt.</p>
+            </div>
+            <a href="#stylists" class="footer-cta">Időpontot foglalok</a>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>LuxHair</h3>
+                <p>Prémium fodrászszalon Kecskemét szívében, modern technikákkal és személyre szabott
+                    stílustanácsadással.</p>
+            </div>
+
+            <div>
+                <h3>Elérhetőség</h3>
+                <a href="https://maps.app.goo.gl/h319F3xtZZdKf2gs8">
+                    <p>📍 6000 Kecskemét, Kossuth tér 5.</p>
+                </a>
+                <a href="tel:+">
+                    <p>📞 +36 30 123 4567</p>
+                </a>
+                <a href="mailto:">
+                    <p>✉ info@luxhair.hu</p>
+                </a>
+            </div>
+
+            <div>
+                <h3>Nyitvatartás</h3>
+                <div id="openingHoursContainer"></div>
+            </div>
+
+            <div>
+                <h3>Kövess minket</h3>
+                <div class="social-links">
+                    <a href="https://www.prooktatas.hu/">Instagram</a>
+                    <a href="https://www.prooktatas.hu/">Facebook</a>
+                    <a href="https://www.prooktatas.hu/">TikTok</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-map">
+            <iframe title="Google Maps térkép"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d743.0999536676854!2d19.69018816134563!3d46.90856935319704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2shu!4v1778578397510!5m2!1sen!2shu"></iframe>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LuxHair Szalon. Minden jog fenntartva.</p>
+            <p>Bajic Márió Vizsgamunkája</p>
+            <a href="login.html">Admin belépés</a>
+        </div>
+
+        <button id="scrollTopBtn">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2/dist/js/lightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/hu.js"></script>
+    <script src="Js/index.js?v=6"></script>
+
+</body>
+
+</html>

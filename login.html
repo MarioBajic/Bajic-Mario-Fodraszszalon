@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxHair Admin Belépés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="img/Favicon/icons8-hairdresser-ios-17-filled-32.png">
+    <link rel="stylesheet" href="style/login.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+        <div class="login-left">
+            <div class="brand">
+                <span>LuxHair</span>
+                <small>Admin rendszer</small>
+            </div>
+
+            <h1>Üdv újra!</h1>
+            <p>Kezeld a foglalásokat, fodrászokat és szolgáltatásokat egy modern admin felületen.</p>
+
+            <div class="features">
+                <div>✓ Biztonságos belépés</div>
+                <div>✓ Foglaláskezelés</div>
+                <div>✓ Statisztikák</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <form id="loginForm" class="login-card">
+                <h2>Admin belépés</h2>
+                <p>Jelentkezz be a kezelőfelülethez</p>
+
+                <label>Email cím</label>
+                <input type="email" id="email" placeholder="admin@luxhair.hu" required>
+
+                <label>Jelszó</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <button type="button" id="togglePassword">Mutat</button>
+                </div>
+
+                <div id="loginMessage"></div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Belépés
+                </button>
+
+                <a href="index.html" class="back-link">← Vissza a főoldalra</a>
+            </form>
+        </div>
+    </div>
+
+    <script src="Js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxHair Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="img/Favicon/icons8-hairdresser-ios-17-filled-32.png">
+    <link rel="stylesheet" href="style/admin.css?v=7">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="logo">Lux<span>Hair</span> Admin</div>
+
+            <div class="nav-title">Menü</div>
+            <a href="#" class="nav-link active">📊 Áttekintés</a>
+            <a href="#workSchedule" class="nav-link">🕒 Beosztás</a>
+            <a href="#bookings" class="nav-link">📅 Foglalások</a>
+            <a href="#servicesPanel" class="nav-link">💰 Árlista</a>
+            <a href="#stylists" class="nav-link">💇 Fodrászok</a>
+            <a href="#openingHoursPanel" class="nav-link">🕘 Nyitvatartás</a>
+
+            <div class="nav-title">Műveletek</div>
+            <a href="#" class="nav-link" onclick="openModal()">➕ Új foglalás</a>
+            <a href="#" class="nav-link" onclick="logout()">🚪 Kilépés</a>
+        </aside>
+
+
+        <main class="main">
+
+            <!-- FELSŐ SÁV -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Üdv újra! Itt látod a szalon napi működését.</p>
+                </div>
+
+                <div class="search-box">
+                    🔎
+                    <input type="text" id="searchInput" placeholder="Vendég keresése...">
+                </div>
+            </header>
+
+
+            <!-- STATISZTIKAI KÁRTYÁK -->
+            <section class="stats stats-compact">
+                <div class="stat-card">
+                    <small>Mai foglalások</small>
+                    <h2 id="todayCount">0</h2>
+                    <span id="todayInfo">Betöltés...</span>
+                </div>
+
+                <div class="stat-card">
+                    <small>Összes foglalás</small>
+                    <h2 id="totalCount">0</h2>
+                    <span>adatbázisból betöltve</span>
+                </div>
+
+                <div class="stat-card">
+                    <small>Lemondva</small>
+                    <h2 id="cancelledCount">0</h2>
+                    <span class="danger-text">lemondott időpontok</span>
+                </div>
+            </section>
+
+
+            <!-- DASHBOARD KÉTOSZLOPOS ELRENDEZÉS -->
+            <section class="dashboard-grid">
+
+                <!-- BAL OLDALI FŐ OSZLOP -->
+                <div class="dashboard-main">
+
+                    <section class="panel" id="workSchedule">
+                        <div class="panel-header schedule-header">
+                            <div>
+                                <h2>Fodrászok munkaidő beosztása</h2>
+                                <p id="scheduleRangeText">Mai és jövő heti foglalások órára bontva.</p>
+                            </div>
+
+                            <div class="schedule-controls">
+                                <select id="scheduleStylistFilter">
+                                    <option value="all">Összes fodrász</option>
+                                </select>
+
+                                <div class="segmented-control">
+                                    <button type="button" class="active" data-schedule-view="today">Ma</button>
+                                    <button type="button" data-schedule-view="currentWeek">Mostani hét</button>
+                                    <button type="button" data-schedule-view="nextWeek">Jövő hét</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="workScheduleList" class="schedule-list"></div>
+                    </section>
+
+
+                    <!-- =========================
+                         FOGLALÁSOK KEZELÉSE
+                    ========================== -->
+                    <section class="panel" id="bookings">
+                        <div class="panel-header">
+                            <h2>Foglalások kezelése</h2>
+
+                            <div class="filters">
+                                <select id="statusFilter">
+                                    <option value="all">Összes aktív</option>
+                                    <option value="confirmed">Visszaigazolt</option>
+                                    <option value="cancelled">Lemondva</option>
+                                </select>
+
+                                <input type="date" id="dateFilter">
+                                <button class="add-btn" onclick="openModal()">+ Új</button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Vendég</th>
+                                        <th>Fodrász</th>
+                                        <th>Szolgáltatás</th>
+                                        <th>Időpont</th>
+                                        <th>Státusz</th>
+                                        <th>Művelet</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingTable"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+
+                    <!-- =========================
+                         ÁRLISTA KEZELÉSE
+                    ========================== -->
+                    <section class="panel collapsed" id="servicesPanel">
+                        <div class="panel-header admin-panel-toggle">
+                            <h2>Árlista kezelése</h2>
+                            <span class="panel-arrow">⌄</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="panel-actions">
+                                <button class="add-btn" onclick="openServiceModal()">+ Új szolgáltatás</button>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Szolgáltatás neve</th>
+                                            <th>Ár</th>
+                                            <th>Időtartam</th>
+                                            <th>Művelet</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="servicesTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- =========================
+                         NYITVATARTÁS KEZELÉSE
+                    ========================== -->
+                    <section class="panel collapsed" id="openingHoursPanel">
+                        <div class="panel-header admin-panel-toggle">
+                            <h2>Nyitvatartás kezelése</h2>
+                            <span class="panel-arrow">⌄</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <h3>Heti nyitvatartás</h3>
+                            <div id="openingHoursAdminList" class="opening-list"></div>
+
+                            <!-- KIVÉTELES NAPOK -->
+                            <div class="special-days-section collapsed">
+                                <div class="panel-header admin-panel-toggle">
+                                    <h3>Kivételes napok / ünnepnapok</h3>
+                                    <span class="panel-arrow">⌄</span>
+                                </div>
+
+                                <div class="panel-body">
+                                    <div class="panel-actions">
+                                        <button class="add-btn" onclick="openSpecialDayModal()">+ Új kivételes
+                                            nap</button>
+                                    </div>
+
+                                    <div class="table-wrap">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Dátum</th>
+                                                    <th>Nyitás</th>
+                                                    <th>Zárás</th>
+                                                    <th>Megjegyzés</th>
+                                                    <th>Művelet</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="specialDaysTable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+
+                <!-- JOBB OLDALI OSZLOP -->
+                <aside class="dashboard-side">
+
+                    <!-- FODRÁSZOK KEZELÉSE -->
+                    <section class="panel" id="stylists">
+                        <div class="panel-header">
+                            <h2>Fodrászok kezelése</h2>
+                            <button class="add-btn" onclick="openStylistModal()">+ Új fodrász</button>
+                        </div>
+
+                        <div id="adminStylistsList"></div>
+                    </section>
+
+
+                    <!-- MAI AKTIVITÁS -->
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Mai aktivitás</h2>
+                        </div>
+
+                        <div id="todayActivityList"></div>
+                    </section>
+
+                </aside>
+
+            </section>
+        </main>
+
+
+        <!-- =========================
+             MODAL: ÚJ FOGLALÁS
+        ========================== -->
+        <div class="modal-bg" id="modalBg">
+            <div class="modal">
+                <h2>Új foglalás</h2>
+
+                <form id="newBookingForm">
+                    <input type="text" id="guestName" placeholder="Vendég neve" required>
+                    <input type="email" id="guestEmail" placeholder="Email cím">
+                    <input type="tel" id="guestPhone" placeholder="Telefonszám">
+
+                    <select id="newStylist" required>
+                        <option value="">Fodrász kiválasztása</option>
+                    </select>
+
+                    <select id="newService" required>
+                        <option value="">Szolgáltatás</option>
+                    </select>
+
+                    <label class="field-label">Dátum kiválasztása</label>
+                    <div class="date-field">
+                        <input type="date" id="newDate" required>
+                    </div>
+
+                    <div id="adminAvailableSlots" class="slots admin-slots">
+                        <p>Válassz fodrászt, szolgáltatást és dátumot.</p>
+                    </div>
+
+                    <input type="hidden" id="newTime" required>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeModal()">Mégse</button>
+                        <button type="submit" class="btn">Mentés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- =========================
+             MODAL: SZOLGÁLTATÁS
+        ========================== -->
+        <div class="modal-bg" id="serviceModalBg">
+            <div class="modal">
+                <h2 id="serviceModalTitle">Új szolgáltatás</h2>
+
+                <form id="serviceForm">
+                    <input type="hidden" id="serviceId">
+
+                    <input type="text" id="serviceName" placeholder="Szolgáltatás neve" required>
+                    <input type="number" id="servicePrice" placeholder="Ár Ft-ban" required>
+                    <input type="number" id="serviceDuration" placeholder="Időtartam percben" required>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeServiceModal()">Mégse</button>
+                        <button type="submit" class="btn">Mentés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- =========================
+             MODAL: FODRÁSZ
+        ========================== -->
+        <div class="modal-bg" id="stylistModalBg">
+            <div class="modal">
+                <h2 id="stylistModalTitle">Új fodrász</h2>
+
+                <form id="stylistForm">
+                    <input type="hidden" id="stylistId">
+
+                    <input type="text" id="stylistName" placeholder="Fodrász neve" required>
+                    <input type="text" id="stylistSpecialty" placeholder="Specializáció" required>
+                    <input type="text" id="stylistIntro" placeholder="Bemutatkozás" required>
+
+                    <label>Fodrász képe</label>
+                    <input type="file" id="stylistImageFile" accept="image/*">
+                    <input type="hidden" id="stylistImage">
+
+                    <div class="image-preview">
+                        <img id="stylistImagePreview" src="" alt="">
+                    </div>
+
+                    <label>Vállalt szolgáltatások</label>
+                    <div id="stylistServicesCheckboxes" class="checkbox-list"></div>
+
+                    <label>Munkaidő kezdete</label>
+                    <input type="time" id="stylistWorkStart" required>
+
+                    <label>Munkaidő vége</label>
+                    <input type="time" id="stylistWorkEnd" required>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeStylistModal()">Mégse</button>
+                        <button type="submit" class="btn">Mentés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- =========================
+             MODAL: KIVÉTELES NAP
+        ========================== -->
+        <div class="modal-bg" id="specialDayModalBg">
+            <div class="modal">
+                <h2 id="specialDayModalTitle">Új kivételes nap</h2>
+
+                <form id="specialDayForm">
+                    <input type="hidden" id="specialDayId">
+                    <input type="date" id="specialDate" required>
+
+                    <label>
+                        <input type="checkbox" id="specialClosed">
+                        Zárva tartás
+                    </label>
+
+                    <input type="time" id="specialOpenTime">
+                    <input type="time" id="specialCloseTime">
+                    <input type="text" id="specialNote" placeholder="Megjegyzés pl. Karácsony">
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeSpecialDayModal()">Mégse</button>
+                        <button type="submit" class="btn">Mentés</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/hu.js"></script>
+    <script src="Js/admin.js?v=9"></script>
+</body>
+
+</html>
